@@ -1,14 +1,14 @@
 void fader(CRGB color) {
-  static uint32_t tmr;
-  static int val = 0;
-  static bool dir = true;
-  if (millis() - tmr >= 20) {
-    tmr = millis();
-    val += dir ? 3 : -3;
-    val = constrain(val, 5, 120);
-    if (val >= 120 || val <= 5) dir = !dir;
-    strip->showColor(color, val);
-  }
+  static uint32_t lastFrame;
+  static int brightness = 0;
+  static bool increasing = true;
+  if (millis() - lastFrame < 20) return;
+
+  lastFrame = millis();
+  brightness += increasing ? 3 : -3;
+  brightness = constrain(brightness, 5, 120);
+  if (brightness >= 120 || brightness <= 5) increasing = !increasing;
+  strip->showColor(color, brightness);
 }
 
 void fadeBlink(CRGB color) {

@@ -1,5 +1,20 @@
+void adjustBrightness(bool increasing) {
+  constexpr int brightnessStep = 30;
+  int brightness = cfg.bright;
+  brightness += increasing ? brightnessStep : -brightnessStep;
+  brightness = constrain(brightness, 0, 255);
+  cfg.bright = brightness;
+
+  if (brightness == 255) {
+    strip->showLeds(0);
+    delay(100);
+    strip->showLeds(brightness);
+  }
+  EEcfg.update();
+}
+
 void button() {
-  static bool dir = 1;
+  static bool increasingBrightness = true;
 
   btn.tick();
   if (btn.hasClicks(1)) {
@@ -8,31 +23,19 @@ void button() {
     if (!cfg.power) strip->showLeds(0);
     EEcfg.update();
   }
-  
+
   if (btn.hasClicks(2)) {
     DEBUGLN("2x click - next");
     switchEff();
   }
-  
-  if (btn.step()) {
-    if (cfg.power) {
-      DEBUGLN("change bright");
-      // меняем безопасно
-      int bri = cfg.bright;
-      bri += dir ? 30 : -30;
-      bri = constrain(bri, 0, 255);      
-      cfg.bright = bri;
-      if (bri == 255) {
-        strip->showLeds(0);
-        delay(100);
-        strip->showLeds(bri);
-      }
-      EEcfg.update();
-    }
+
+  if (btn.step() && cfg.power) {
+    DEBUGLN("change bright");
+    adjustBrightness(increasingBrightness);
   }
-  
+
   if (btn.releaseStep()) {
     DEBUGLN("change dir");
-    dir = !dir;
+    increasingBrightness = !increasingBrightness;
   }
 }

@@ -17,20 +17,16 @@ void startStrip() {
   strip = &FastLED.addLeds<LED_TYPE, LED_PIN, LED_ORDER>(leds, LED_MAX).setCorrection(TypicalLEDStrip);
   strip->setLeds(leds, LED_MAX);
   strip->clearLedData();
-  byte base = 0;
-  byte step = 4;
+  constexpr byte coordinateStep = 4;
   // выводим ргб
-  for (int t = 0; t < LED_MAX; ++t)
-  {
-      leds[t] = CRGB::Green;
-      xy[t][0] = base + t * step;
-      xy[t][1] = 0;
+  for (int i = 0; i < LED_MAX; ++i) {
+    leds[i] = CRGB::Green;
+    xy[i][0] = i * coordinateStep;
+    xy[i][1] = 0;
   }
   leds[1] = CRGB::Green;
   leds[2] = CRGB::Blue;
   strip->showLeds(49);
-
-
 }
 
 bool checkButton() {

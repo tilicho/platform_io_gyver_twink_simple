@@ -81,12 +81,13 @@ MM mm;
 EEManager EEmm(mm);
 
 #define ACTIVE_PALETTES 40
+constexpr byte EFFECT_COUNT = ACTIVE_PALETTES * 2;
 struct Effects {
   bool fav = true;
   byte scale = 100;
-  byte speed = 4000;//10550;
+  byte speed = 160;  // Preserve the original byte conversion of 4000.
 };
-Effects effs[ACTIVE_PALETTES * 2];
+Effects effs[EFFECT_COUNT];
 EEManager EEeff(effs);
 
 // ================== MISC DATA ==================
@@ -170,7 +171,6 @@ void loop() {
   }*/
 
   // показываем эффект, если включены
-  if (!calibF && cfg.power) 
-      effects();
+  if (!calibF && cfg.power) effects();
   delay(20);
 }
