@@ -1,37 +1,59 @@
-# GyverTwink PlatformIO Project
+# GyverTwink Simple
 
-This project is a simplified, standalone version of [AlexGyver's original GyverTwink project](https://github.com/AlexGyver/GyverTwink), adapted for building and uploading with PlatformIO on an ESP8266.
+Автономная прошивка для адресной ленты WS2812 и платы WeMos D1 mini (ESP8266).
+Основана на [оригинальном проекте GyverTwink от AlexGyver](https://github.com/AlexGyver/GyverTwink?tab=readme-ov-file).
 
-It keeps the LED effects, automatic effect switching, and local button controls, while disabling the original Wi-Fi setup portal, access-point/client connection setup, UDP/app control, interactive LED calibration, and automatic power-off timer. Some of the original networking and calibration code remains commented out in the source.
+Каждые 12 секунд контроллер случайно выбирает эффект: движущийся градиент
+или шум Перлина с одной из 32 палитр. При смене эффекта цвета плавно смешиваются.
+Для управления нужна одна кнопка. Wi-Fi, приложение и калибровка не требуются.
 
-The current configuration uses a 50-LED WS2812 strip on `D1` with RGB color order and a touch button on `D0`. LED coordinates are initialized as a straight strip. A single click toggles power, a double click selects the next effect, and holding the button adjusts brightness; each release after an adjustment reverses the adjustment direction.
+## Подключение
 
-## Setup on macOS
+| Компонент | Подключение к D1 mini |
+| --- | --- |
+| Вход данных ленты (`DIN`) | `D1` (GPIO5) |
+| Выход сенсорной кнопки (активный уровень `HIGH`) | `D0` (GPIO16) |
+| Общий провод ленты, кнопки и блока питания | `GND` |
+
+Питайте ленту от отдельного источника 5 В с достаточным запасом по току.
+На вход GPIO платы подавайте сигнал не выше 3,3 В.
+
+По умолчанию в ленте 50 светодиодов, порядок цветов — `RGB`.
+Количество светодиодов, порядок цветов, пины и интервал смены эффектов
+задаются в начале [src/main.cpp](src/main.cpp).
+
+## Управление
+
+| Действие | Результат |
+| --- | --- |
+| Одно нажатие | Включить или выключить ленту |
+| Два нажатия | Выбрать случайный эффект |
+| Удержание | Изменить яркость. Следующее удержание меняет её в обратную сторону |
+
+При максимальной яркости лента коротко мигает. После перезагрузки лента
+включается с яркостью 200 из 255.
+
+## Сборка и прошивка
+
+Установите [PlatformIO Core](https://docs.platformio.org/en/latest/core/installation/index.html).
+На macOS можно запустить `./init.sh`: скрипт использует установленный PlatformIO
+или устанавливает его через Homebrew.
+
+Из корня проекта выполните:
 
 ```sh
-./init.sh
+pio run                 # собрать прошивку
+pio run -t upload       # загрузить на плату по USB
+pio device monitor      # открыть монитор порта, 115200 бод
 ```
 
-The script uses an existing PlatformIO installation or installs it through [Homebrew](https://brew.sh), then installs the dependencies defined in `platformio.ini`. Install Homebrew first if neither tool is available.
+Плата и скорость порта указаны в [platformio.ini](platformio.ini).
+При первой сборке PlatformIO скачает платформу ESP8266 и инструменты сборки.
 
-## Build and upload
+## Лицензия
 
-Build:
+[Лицензия оригинального проекта — MIT](https://github.com/AlexGyver/GyverTwink?tab=MIT-1-ov-file).
+Полный текст с указанием авторства: [LICENSE](LICENSE).
 
-```sh
-pio run
-```
-
-Upload:
-
-```sh
-pio run -t upload
-```
-
-Serial monitor:
-
-```sh
-pio device monitor
-```
-
-The default board is `d1_mini`. Change `board` in `platformio.ini` if your ESP8266 board is different.
+В `lib/` включены [FastLED 3.4.0](lib/FastLED/LICENSE) и
+[EncButton 1.15](lib/EncButton/LICENSE) со своими лицензиями.

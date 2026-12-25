@@ -1,10 +1,8 @@
-// в общем это сборник палитр из GyverLamp2
-// я оставил самые подходящие (листай в самый низ)
+#pragma once
 
-#include <FastLED.h>      // лента
+#include <FastLED.h>
+// Палитры из GyverLamp2
 // http://soliton.vm.bytemark.co.uk/pub/cpt-city/
-
-CRGBPalette16 customPal;
 
 DEFINE_GRADIENT_PALETTE( Fire_gp ) {
   0,     0,  0,  0,
@@ -246,7 +244,7 @@ const TProgmemRGBPalette16 SodiumFireColors_p PROGMEM = {CRGB::Black, 0x332100, 
 const TProgmemRGBPalette16 CopperFireColors_p PROGMEM = {CRGB::Black, 0x001a00, 0x003300, 0x004d00, 0x006600, CRGB::Green, 0x239909, 0x45b313, 0x68cc1c, 0x8ae626, CRGB::GreenYellow, 0x94f530, 0x7ceb30, 0x63e131, 0x4bd731, CRGB::LimeGreen};     //* Green
 const TProgmemRGBPalette16 AlcoholFireColors_p PROGMEM = {CRGB::Black, 0x000033, 0x000066, 0x000099, 0x0000cc, CRGB::Blue, 0x0026ff, 0x004cff, 0x0073ff, 0x0099ff, CRGB::DeepSkyBlue, 0x1bc2fe, 0x36c5fd, 0x51c8fc, 0x6ccbfb, CRGB::LightSkyBlue};  //* Blue
 
-CRGBPalette16 paletteArr[] = {
+const CRGBPalette16 palettes[] = {
   HeatColors_p,
   Fire_gp,
   WoodFireColors_p,
@@ -279,16 +277,11 @@ CRGBPalette16 paletteArr[] = {
   leo_gp,
   aurora_gp,
   redwhite_gp,
+};
 
-  PartyColors_p,
-  RainbowColors_p,
-  RainbowStripeColors_p,
-  Sunset_Real_gp,
-  dkbluered_gp,
-  warmGrad_gp,
-  coldGrad_gp,
-  hotGrad_gp,
-  pinkGrad_gp,
-  cyperpunk_gp,
-  redwhite_gp,
+// Повторные индексы сохраняют частоту выбора палитр в исходной прошивке.
+constexpr uint8_t paletteIndices[] = {
+  0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
+  16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31,
+  9, 10, 11, 15, 16, 18, 19, 20
 };

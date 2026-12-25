@@ -1,1 +1,2 @@
-pio run -e d1_mini 
+#!/bin/sh
+exec pio run
